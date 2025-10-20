@@ -1,0 +1,23 @@
+{
+  "start_urls": [
+    "https://quotes.toscrape.com/"
+  ],
+  "list_selector": "div.quote",
+  "fields": [
+    { "name": "text", "selector": "span.text" },
+    { "name": "author", "selector": "small.author" },
+    { "name": "tags", "selector": "div.tags a.tag", "multiple": true }
+  ],
+  "pagination": {
+    "next_selector": "li.next > a",
+    "max_pages": 3
+  },
+  "output": {
+    "format": "csv",
+    "path": "output/quotes.csv"
+  },
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "respect_robots": false,
+  "delay_seconds": 0.5,
+  "request_timeout": 20
+}
